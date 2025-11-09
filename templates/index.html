@@ -1,0 +1,80 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Monte Carlo Portfolio Risk Estimator</title>
+    <style>
+        body {
+            font-family: "Segoe UI", Arial, sans-serif;
+            background: linear-gradient(to right, #3a6186, #89253e);
+            color: #fff;
+            text-align: center;
+            padding: 40px;
+        }
+        h1 {
+            margin-bottom: 20px;
+        }
+        form {
+            background: rgba(255, 255, 255, 0.15);
+            padding: 25px;
+            border-radius: 15px;
+            display: inline-block;
+            width: 380px;
+        }
+        input[type="text"], input[type="number"] {
+            width: 90%;
+            padding: 10px;
+            margin: 8px 0;
+            border-radius: 8px;
+            border: none;
+            font-size: 16px;
+        }
+        input[type="submit"] {
+            background-color: #00bcd4;
+            color: white;
+            border: none;
+            padding: 12px 25px;
+            font-size: 16px;
+            border-radius: 8px;
+            cursor: pointer;
+            transition: background 0.3s;
+        }
+        input[type="submit"]:hover {
+            background-color: #0097a7;
+        }
+        .result-card {
+            margin-top: 30px;
+            background: rgba(0, 0, 0, 0.25);
+            padding: 20px;
+            border-radius: 15px;
+            display: inline-block;
+            text-align: center;
+        }
+        img {
+            margin-top: 20px;
+            border-radius: 10px;
+            max-width: 100%;
+        }
+    </style>
+</head>
+<body>
+    <h1>💼 Monte Carlo Portfolio Risk Estimator</h1>
+
+    <form method="post">
+        <input type="number" name="numSim" placeholder="Enter number of simulations (e.g. 100000)" required><br>
+        <input type="text" name="meanReturn" placeholder="Enter expected mean return (e.g. 0.05 for 5%)" required><br>
+        <input type="text" name="stdReturn" placeholder="Enter standard deviation (e.g. 0.12 for 12%)" required><br>
+        <input type="number" name="investment" placeholder="Enter total investment (e.g. 25000000)" required><br>
+        <input type="submit" value="Run Simulation">
+    </form>
+
+    {% if result %}
+    <div class="result-card">
+        <h2>📊 Estimated Portfolio Risk:</h2>
+        <h3>{{ result }}</h3>
+        <img src="{{ url_for('static', filename='portfolio_dist.png') }}" alt="Portfolio Distribution">
+    </div>
+    {% endif %}
+</body>
+</html>

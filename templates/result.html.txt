@@ -1,0 +1,20 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Simulation Result</title>
+    <style>
+        body { font-family: Arial; background-color: #f2f6fa; text-align: center; padding: 30px; }
+        .card { background: white; padding: 20px; border-radius: 10px; width: 500px; margin: auto; box-shadow: 0 0 10px rgba(0,0,0,0.1); }
+        img { max-width: 100%; border-radius: 10px; margin-top: 15px; }
+        a { display: block; margin-top: 20px; color: #007bff; text-decoration: none; }
+    </style>
+</head>
+<body>
+    <div class="card">
+        <h1>Simulation Completed ✅</h1>
+        <h3>Estimated Portfolio Risk: ₹ {{ risk | round(2) }}</h3>
+        <img src="{{ plot_path }}" alt="Portfolio Distribution Plot">
+        <a href="/">Run Another Simulation</a>
+    </div>
+</body>
+</html>
